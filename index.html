@@ -452,13 +452,15 @@
                     layer-wise learning rate decay can unexpectedly hurt under domain shift.
                 </p>
                 <p>
-                    I'm now building on these findings through domain-adaptive self-supervised learning (PhaseDINO),
-                    knowledge distillation, and cross-modality robustness testing.
+                    A second strand of my work concerns efficient deployment. I use knowledge
+                    distillation to transfer predictions from larger teacher models and teacher
+                    councils into compact networks, allowing small models to approach or exceed
+                    the predictive performance of substantially larger backbones.
                 </p>
                 <p>
-                    More broadly, I'm interested in the questions that sit beneath the benchmarks: what makes one
-                    representation transfer better than another? Why do some training recipes fail outside their
-                    native domain? How do inductive biases interact with pretraining regime?
+                     More broadly, I work on self-supervised representation learning for microscopy,
+                     phase-contrast and quantitative phase imaging, and machine-learning methods for
+                     inferring cellular identity, state and future behaviour.
                 </p>
                 <p>
                     My path to these questions came through analytical philosophy, psychology, and neuroscience
@@ -470,70 +472,63 @@
             <section id="research">
                 <h2>Selected results</h2>
                 <p>
-                    From a controlled comparison of eleven architectures on LIVECell 8-class single-cell
-                    classification, with matched pretraining conditions across all models:
+                    From a controlled benchmark on LIVECell with source-image-disjoint splits,
+                    matched optimisation and explicit control of pretraining:
                 </p>
                 <table class="results-table">
                     <thead>
                         <tr>
-                            <th>Architecture</th>
-                            <th>Macro F1</th>
+                            <th>Model / experiment</th>
                             <th>Accuracy</th>
-                            <th>Note</th>
+                            <th>Macro F1</th>
+                            <th>Interpretation</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
                             <td>EfficientNet-B5</td>
-                            <td class="highlight">92.25%</td>
-                            <td class="highlight">93.53%</td>
-                            <td class="note">Best single model</td>
+                            <td>91.35%</td>
+                            <td>89.3%</td>
+                            <td class="note">Best individual backbone</td>
                         </tr>
                         <tr>
-                            <td>EVA-02 (ViT-B/14)</td>
-                            <td>90.51%</td>
-                            <td>92.26%</td>
-                            <td class="note">Best teacher for distillation</td>
+                            <td>ViT-S/8 DINO</td>
+                            <td>91.27%</td>
+                            <td>89.18%</td>
+                            <td class="note">Near-identical performance at finer tokenisation</td>
                         </tr>
                         <tr>
-                            <td>EVA-02 → EN-B0</td>
-                            <td class="highlight">91.01%</td>
-                            <td class="highlight">92.67%</td>
-                            <td class="note">Cross-architecture distillation</td>
+                            <td>EVA-02</td>
+                            <td>91.03%</td>
+                            <td>88.9%</td>
+                            <td class="note">Modern pretrained ViT backbone</td>
                         </tr>
                         <tr>
-                            <td>EN-B5 → EN-B0</td>
-                            <td>91.01%</td>
-                            <td>92.18%</td>
-                            <td class="note">Same-family distillation</td>
+                            <td>EN-B5, random init.</td>
+                            <td>87.99%</td>
+                            <td>85.07%</td>
+                            <td class="note">Pretraining: +3.4 pp acc., +4.3 pp F1</td>
                         </tr>
                         <tr>
-                            <td>3×EVA-02 council → EN-B0</td>
-                            <td class="highlight">92.05%</td>
-                            <td class="highlight">93.42%</td>
-                            <td class="note">ViT council distillation. Best distillation</td>
+                            <td>ViT-B/16, random init.</td>
+                            <td>87.8%</td>
+                            <td>84.8%</td>
+                            <td class="note">Pretraining: +2.7 pp acc., +3.4 pp F1</td>
                         </tr>
                         <tr>
-                            <td>2xEVA-02 + EN-B5 council → EN-B0</td>
-                            <td>91.41%</td>
-                            <td>92.86%</td>
-                            <td class="note">Mixed council distillation</td>
-                        </tr>
-                        <tr>
-                            <td>ViT-B/16</td>
-                            <td>89.93%</td>
-                            <td>91.94%</td>
-                            <td></td>
-                        </tr>
-                        <tr>
-                            <td>ViT-S/8</td>
-                            <td>90.61</td>
-                            <td>92.20%</td>
-                            <td class="note">Matches EVA-02 at ¼ parameters, better than the larger ViT-B/16 due to smaller patches/finer tokenisation</td>
+                            <td>EN-B5×3 council → EN-B0</td>
+                            <td class="highlight">92.40%</td>
+                            <td class="highlight">90.62%</td>
+                            <td class="note">Best council-distilled student. Excellent performanace at small cost.</td>
                         </tr>
                     </tbody>
                 </table>
                 <p>
+                    The central result is therefore not a universal CNN or transformer advantage.
+                    Pretraining regime, tokenisation and fine-tuning strategy materially alter the
+                    ranking, while council distillation provides a particularly effective route
+                    toward compact deployment models.
+                    
                     Some regularisation methods widely used for fine-tuning pretrained transformers,
                     consistently hurts performance under ImageNet to LIVECell domain shift, a finding with implications for
                     how standard NLP-derived training recipes are adopted in biomedical vision.
@@ -585,12 +580,13 @@
                 <h2>Publications</h2>
                 <div class="paper">
                     <div class="title">
-                        The CNN Advantage in Single-Cell Classification Is a Pretraining Artefact.
+                        Pretraining and Distillation Matter More Than Architecture Family
+                        for Label-Free Single-Cell Classification
                     </div>
                     <div class="authors">Philip Graemer, Giuseppe Di Caprio</div>
-                    <div class="venue">Manuscript in preparation · targeting arXiv 2026</div>
+                    <div class="venue">Manuscript · 2026</div>
                     <div class="links">
-                        <span class="coming-soon">arXiv link coming soon</span>
+                        <span class="coming-soon">paper submitted. arXiv preprint link coming soon</span>
                         <!-- <a href="#">arXiv</a> -->
                         <!-- <a href="#">PDF</a> -->
                     </div>
@@ -646,6 +642,10 @@
                     <div>
                         <span class="label">ORCID</span>
                         <a href="https://orcid.org/0009-0000-8107-6856">Profile</a>
+                    </div>
+                    <div>
+                        <span class="label">GitHub</span>
+                        <a href="https://github.com/PhilipGraemer">PhilipGraemer</a>
                     </div>
                     <!-- Uncomment when available:
                     <div>
