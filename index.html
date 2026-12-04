@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Philip Graemer — Deep Learning for Biomedical Microscopy</title>
-    <meta name="description" content="PhD student at the University of Strathclyde. Deep learning and computer vision for biomedical microscopy.">
+    <meta name="description" content="PhD student researching self-supervised learning, label-free microscopy and cellular morphology at the University of Strathclyde.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -131,46 +131,21 @@
             line-height: 1.8;
         }
 
-        /* --- Results highlight --- */
-        .results-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 1.5rem 0;
-            font-size: 0.9rem;
-        }
-
-        .results-table th {
-            font-family: var(--sans);
+        /* --- Research projects --- */
+        #research h3 {
+            font-family: var(--serif);
+            font-size: 1.2rem;
             font-weight: 600;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--ink-muted);
-            text-align: left;
-            padding: 0.6rem 1rem 0.6rem 0;
-            border-bottom: 2px solid var(--ink);
-        }
-
-        .results-table td {
-            padding: 0.55rem 1rem 0.55rem 0;
-            border-bottom: 1px solid var(--rule);
-            color: var(--ink-light);
-            vertical-align: top;
-        }
-
-        .results-table tr:last-child td {
-            border-bottom: none;
-        }
-
-        .results-table .highlight {
-            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 0.55rem;
             color: var(--ink);
         }
 
-        .results-table .note {
-            font-size: 0.82rem;
+        #research .repo:first-of-type { padding-top: 0; }
+
+        .research-note {
+            font-size: 0.88rem;
             color: var(--ink-muted);
-            font-style: italic;
         }
 
         /* --- Paper block --- */
@@ -446,93 +421,59 @@
                     down in informative ways.
                 </p>
                 <p>
-                    My current work centres on a controlled benchmark comparing CNNs and Vision Transformers for
-                    single-cell classification on the LIVECell dataset, where I found that previously reported CNN
-                    superiority is an artefact of unmatched pretraining, and that standard optimisation recipes like
-                    layer-wise learning rate decay can unexpectedly hurt under domain shift.
+                    My current research centres on self-supervised representation learning for label-free microscopy.
+                    I am developing PhaseDINO, a domain-adaptive approach to learning cellular representations from
+                    phase-contrast images, with the aim of inferring cellular identity, morphology, state and future behaviour.
                 </p>
                 <p>
-                    A second strand of my work concerns efficient deployment. I use knowledge
-                    distillation to transfer predictions from larger teacher models and teacher
-                    councils into compact networks, allowing small models to approach or exceed
-                    the predictive performance of substantially larger backbones.
+                    Alongside this, I investigate architecture selection, spatial tokenisation, transfer learning and
+                    knowledge distillation for single-cell classification, with an emphasis on reproducible evaluation
+                    and efficient model deployment.
                 </p>
                 <p>
-                     More broadly, I work on self-supervised representation learning for microscopy,
-                     phase-contrast and quantitative phase imaging, and machine-learning methods for
-                     inferring cellular identity, state and future behaviour.
+                    My doctoral work combines computer vision with phase-contrast and quantitative phase imaging,
+                    particularly for the study of human mesenchymal stem cell differentiation.
                 </p>
                 <p>
                     My path to these questions came through analytical philosophy, psychology, and neuroscience
-                    before arriving at machine learning, I've always been drawn to how systems form knowledge
+                    before arriving at machine learning. I have always been drawn to how systems form knowledge
                     and why they sometimes get it wrong.
                 </p>
             </section>
 
             <section id="research">
-                <h2>Selected results</h2>
-                <p>
-                    From a controlled benchmark on LIVECell with source-image-disjoint splits,
-                    matched optimisation and explicit control of pretraining:
-                </p>
-                <table class="results-table">
-                    <thead>
-                        <tr>
-                            <th>Model / experiment</th>
-                            <th>Accuracy</th>
-                            <th>Macro F1</th>
-                            <th>Interpretation</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>EfficientNet-B5</td>
-                            <td>91.35%</td>
-                            <td>89.3%</td>
-                            <td class="note">Best individual backbone</td>
-                        </tr>
-                        <tr>
-                            <td>ViT-S/8 DINO</td>
-                            <td>91.27%</td>
-                            <td>89.18%</td>
-                            <td class="note">Near-identical performance at finer tokenisation</td>
-                        </tr>
-                        <tr>
-                            <td>EVA-02</td>
-                            <td>91.03%</td>
-                            <td>88.9%</td>
-                            <td class="note">Modern pretrained ViT backbone</td>
-                        </tr>
-                        <tr>
-                            <td>EN-B5, random init.</td>
-                            <td>87.99%</td>
-                            <td>85.07%</td>
-                            <td class="note">Pretraining: +3.4 pp acc., +4.3 pp F1</td>
-                        </tr>
-                        <tr>
-                            <td>ViT-B/16, random init.</td>
-                            <td>87.8%</td>
-                            <td>84.8%</td>
-                            <td class="note">Pretraining: +2.7 pp acc., +3.4 pp F1</td>
-                        </tr>
-                        <tr>
-                            <td>EN-B5×3 council → EN-B0</td>
-                            <td class="highlight">92.40%</td>
-                            <td class="highlight">90.62%</td>
-                            <td class="note">Best council-distilled student. Excellent performanace at small cost.</td>
-                        </tr>
-                    </tbody>
-                </table>
-                <p>
-                    The central result is therefore not a universal CNN or transformer advantage.
-                    Pretraining regime, tokenisation and fine-tuning strategy materially alter the
-                    ranking, while council distillation provides a particularly effective route
-                    toward compact deployment models.
-                    
-                    Some regularisation methods widely used for fine-tuning pretrained transformers,
-                    consistently hurts performance under ImageNet to LIVECell domain shift, a finding with implications for
-                    how standard NLP-derived training recipes are adopted in biomedical vision.
-                </p>
+                <h2>Research</h2>
+                <div class="repo">
+                    <h3>PhaseDINO — self-supervised learning for label-free microscopy</h3>
+                    <p>
+                        My principal research project investigates whether domain-specific self-supervised pretraining
+                        can produce more transferable cellular representations than general-purpose vision models.
+                        The work combines the construction of a diverse phase-contrast microscopy corpus,
+                        DINO-style pretraining and controlled downstream evaluation under limited labelled data.
+                    </p>
+                </div>
+                <div class="repo">
+                    <h3>Label-free prediction of cellular differentiation</h3>
+                    <p>
+                        I investigate whether phase-contrast and quantitative phase imaging can reveal early changes
+                        in human mesenchymal stem cells associated with adipogenic and osteogenic differentiation,
+                        and whether longitudinal imaging can help predict subsequent cell states.
+                    </p>
+                </div>
+                <div class="repo">
+                    <h3>Architecture benchmarking and efficient deployment</h3>
+                    <p>
+                        My work on LIVECell examines how pretraining, architecture family, spatial tokenisation
+                        and fine-tuning strategies influence single-cell classification. A complementary strand
+                        investigates knowledge distillation from individual teachers and multi-model councils into
+                        compact student networks.
+                    </p>
+                    <p class="research-note">
+                        The LIVECell evaluation pipeline is undergoing a dataset-provenance correction following
+                        the identification of source-image overlap between historical training and validation partitions.
+                        Updated benchmark results are pending evaluation of the revised protocol.
+                    </p>
+                </div>
             </section>
 
             <section id="gallery">
@@ -561,11 +502,7 @@
                         <img src="img/well_plate.png" alt="24-well plate with ALP and Alizarin Red staining">
                         <span class="caption">24-well plate: Alcian blue, oil red, ALP, Alizarin Red. Assessing differentiation of hMSCs.</span>
                     </div>
-                    <div class="gallery-item wide">
-                        <img src="img/confusion_matrices.png" alt="Confusion matrices: Custom CNN vs EVA-02 with class-balanced loading">
-                        <span class="caption">Custom CNN vs pretrained class-balanced EVA-02</span>
-                    </div>
-                    <div class="gallery-item">
+                        <div class="gallery-item">
                         <img src="img/amphipod_3d.png" alt="3D volume rendering of amphipod">
                         <span class="caption">3D volume rendering of a whole amphipod, multi-channel fluorescence</span>
                     </div>
@@ -580,13 +517,12 @@
                 <h2>Publications</h2>
                 <div class="paper">
                     <div class="title">
-                        Pretraining and Distillation Matter More Than Architecture Family
-                        for Label-Free Single-Cell Classification
+                        Pretraining and Spatial Granularity Reshape Architecture Rankings in Single-Cell Classification
                     </div>
                     <div class="authors">Philip Graemer, Giuseppe Di Caprio</div>
                     <div class="venue">Manuscript · 2026</div>
                     <div class="links">
-                        <span class="coming-soon">paper submitted. arXiv preprint link coming soon</span>
+                        <span class="coming-soon">Manuscript under review</span>
                         <!-- <a href="#">arXiv</a> -->
                         <!-- <a href="#">PDF</a> -->
                     </div>
@@ -596,8 +532,17 @@
             <section id="code">
                 <h2>Code</h2>
                 <div class="repo">
+                    <a class="repo-name" href="https://github.com/PhilipGraemer/phasedino-corpus">phasedino-corpus</a>
+                    <p class="repo-desc">Dataset construction and curation infrastructure for PhaseDINO, a self-supervised representation learning project for phase-contrast microscopy.</p>
+                    <div class="repo-tags">
+                        <span>Self-supervised learning</span>
+                        <span>Microscopy</span>
+                        <span>Data provenance</span>
+                    </div>
+                </div>
+                <div class="repo">
                     <a class="repo-name" href="https://github.com/PhilipGraemer/livecell-classification-benchmark">livecell-classification-benchmark</a>
-                    <p class="repo-desc">Controlled benchmark comparing CNN and Vision Transformer architectures for single-cell classification on LIVECell. Eleven architectures, pretrained and scratch conditions, multi-seed reproducibility.</p>
+                    <p class="repo-desc">Evaluation framework for single-cell classification on LIVECell, with source-image partitioning, dataset-provenance audits, configurable morphological preprocessing, and support for pretrained and local vision backbones.</p>
                     <div class="repo-tags">
                         <span>PyTorch</span>
                         <span>timm</span>
@@ -607,7 +552,7 @@
                 </div>
                 <div class="repo">
                     <a class="repo-name" href="https://github.com/PhilipGraemer/livecell-distillation">livecell-distillation</a>
-                    <p class="repo-desc">Cross-architecture knowledge distillation. Temperature-scaled soft labels, combined hard/soft loss, council distillation. Didactic codebase with extensive inline documentation.</p>
+                    <p class="repo-desc">Offline knowledge distillation from individual teachers and homogeneous or heterogeneous councils, with sample-aligned logit caches, configurable preprocessing and deployment profiling.</p>
                     <div class="repo-tags">
                         <span>PyTorch</span>
                         <span>timm</span>
